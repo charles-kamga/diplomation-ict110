@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Gestion des Dossiers de Diplomation - Université de Yaoundé I</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- En-tête principal de l'université -->
+    <header class="university-header">
+        <div class="container">
+            <div class="university-top-bar">
+                <div class="university-info">
+                    <div class="university-logo">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="university-details">
+                        <h1>Université de Yaoundé I</h1>
+                        <p>Université d'État du Cameroun</p>
+                    </div>
+                </div>
+                <div class="university-contact">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+237 222 23 74 00</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>contact@uy1.uninet.cm</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- En-tête de l'application -->
+    <header class="app-header">
+        <div class="container">
+            <div class="app-title-section">
+                <div class="app-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="app-details">
+                    <h2>Système de Gestion des Dossiers de Diplomation</h2>
+                    <p>Faculté des Sciences - Département Informatique</p>
+                </div>
+            </div>
+            <div class="app-actions">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Administrateur</span>
+                </div>
+                <button class="btn-help">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Aide</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation principale -->
+    <nav class="main-navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-home"></i> 
+                    <span>Tableau de bord</span>
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="etudiants">
+                    <i class="fas fa-users"></i> 
+                    <span>Gestion des étudiants</span>
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="complets">
+                    <i class="fas fa-check-circle"></i> 
+                    <span>Dossiers complets</span>
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="incomplets">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    <span>Dossiers incomplets</span>
+                </a></li>
+                <li><a href="#" class="nav-link" data-page="ajouter">
+                    <i class="fas fa-plus"></i> 
+                    <span>Nouvel étudiant</span>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Fil d'Ariane -->
+    <div class="breadcrumb">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb-list">
+                    <li class="breadcrumb-item">
+                        <a href="#" class="breadcrumb-link">
+                            <i class="fas fa-home"></i>
+                            <span>Accueil</span>
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active">
+                        <span id="current-page">Tableau de bord</span>
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Tableau de bord -->
+            <div id="dashboard" class="page active">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-etudiants">0</h3>
+                            <p>Total étudiants</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon complete">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="dossiers-complets">0</h3>
+                            <p>Dossiers complets</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon incomplete">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="dossiers-incomplets">0</h3>
+                            <p>Dossiers incomplets</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-students">
+                    <h2>Étudiants récents</h2>
+                    <div id="recent-students-list" class="students-grid">
+                        <!-- Les étudiants récents seront chargés ici -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Tous les étudiants -->
+            <div id="etudiants" class="page">
+                <div class="page-header">
+                    <h2>Tous les étudiants</h2>
+                    <div class="search-bar">
+                        <input type="text" id="search-etudiants" placeholder="Rechercher un étudiant...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div id="etudiants-list" class="students-table">
+                    <!-- La liste des étudiants sera chargée ici -->
+                </div>
+            </div>
+
+            <!-- Page Dossiers complets -->
+            <div id="complets" class="page">
+                <div class="page-header">
+                    <h2>Dossiers complets</h2>
+                    <span class="badge success" id="count-complets">0</span>
+                </div>
+                <div id="complets-list" class="students-grid">
+                    <!-- Les étudiants avec dossiers complets seront chargés ici -->
+                </div>
+            </div>
+
+            <!-- Page Dossiers incomplets -->
+            <div id="incomplets" class="page">
+                <div class="page-header">
+                    <h2>Dossiers incomplets</h2>
+                    <span class="badge warning" id="count-incomplets">0</span>
+                </div>
+                <div id="incomplets-list" class="students-grid">
+                    <!-- Les étudiants avec dossiers incomplets seront chargés ici -->
+                </div>
+            </div>
+
+            <!-- Page Ajouter étudiant -->
+            <div id="ajouter" class="page">
+                <div class="page-header">
+                    <h2>Ajouter un nouvel étudiant</h2>
+                </div>
+                <form id="add-student-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom *</label>
+                            <input type="text" id="nom" name="nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prenom">Prénom *</label>
+                            <input type="text" id="prenom" name="prenom" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="matricule">Matricule *</label>
+                            <input type="text" id="matricule" name="matricule" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sexe">Sexe *</label>
+                            <select id="sexe" name="sexe" required>
+                                <option value="">Sélectionner</option>
+                                <option value="M">Masculin</option>
+                                <option value="F">Féminin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date_naissance">Date de naissance *</label>
+                            <input type="date" id="date_naissance" name="date_naissance" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lieu_naissance">Lieu de naissance *</label>
+                            <input type="text" id="lieu_naissance" name="lieu_naissance" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i> Réinitialiser
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal pour détails étudiant -->
+    <div id="student-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Détails de l'étudiant</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="student-details">
+                    <!-- Les détails de l'étudiant seront chargés ici -->
+                </div>
+                <div id="pieces-dossier">
+                    <h4>Pièces du dossier</h4>
+                    <div id="pieces-list">
+                        <!-- La liste des pièces sera chargée ici -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="edit-student-btn">
+                    <i class="fas fa-edit"></i> Modifier
+                </button>
+                <button class="btn btn-danger" id="delete-student-btn">
+                    <i class="fas fa-trash"></i> Supprimer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour upload de fichier PDF -->
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="upload-modal-title">Ajouter un fichier PDF</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="upload-piece-form" class="form">
+                    <input type="hidden" id="upload-etudiant-id" name="etudiant_id">
+                    <input type="hidden" id="upload-piece-name" name="piece_name">
+                    
+                    <div class="form-group">
+                        <label for="piece-file">Sélectionner le fichier PDF *</label>
+                        <input type="file" id="piece-file" name="file" accept=".pdf" required>
+                        <small class="form-help">Format accepté : PDF uniquement (max 10MB)</small>
+                        <small class="form-help" style="color: #28a745; font-weight: bold;">
+                            ⚠️ L'upload de ce PDF marquera automatiquement la pièce comme présente
+                        </small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Pièce : <span id="upload-piece-display"></span></label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Étudiant : <span id="upload-student-display"></span></label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="upload-piece-form" class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Uploader et Marquer Présent
+                </button>
+                <button class="btn btn-secondary" onclick="closeModal('upload-modal')">
+                    <i class="fas fa-times"></i> Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour édition étudiant -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Modifier l'étudiant</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="edit-student-form" class="form">
+                    <input type="hidden" id="edit-id" name="id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-nom">Nom *</label>
+                            <input type="text" id="edit-nom" name="nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-prenom">Prénom *</label>
+                            <input type="text" id="edit-prenom" name="prenom" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-matricule">Matricule *</label>
+                            <input type="text" id="edit-matricule" name="matricule" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-sexe">Sexe *</label>
+                            <select id="edit-sexe" name="sexe" required>
+                                <option value="">Sélectionner</option>
+                                <option value="M">Masculin</option>
+                                <option value="F">Féminin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-date_naissance">Date de naissance *</label>
+                            <input type="date" id="edit-date_naissance" name="date_naissance" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-lieu_naissance">Lieu de naissance *</label>
+                            <input type="text" id="edit-lieu_naissance" name="lieu_naissance" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" form="edit-student-form" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+                <button class="btn btn-secondary" onclick="closeModal('edit-modal')">
+                    <i class="fas fa-times"></i> Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 - Application de gestion des dossiers de diplomation - UY1 ICT-L1</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html> 
